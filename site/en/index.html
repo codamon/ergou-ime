@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergou IME — a Chinese input method that keeps what you type on your Mac</title>
+<meta name="description" content="Ergou IME (二狗输入法) is a free, open-source Chinese input method for macOS. The input method itself has no network entitlement. Pinyin, Wubi and on-device voice dictation; every network request is listed in a log you can read. GPL-3.0, macOS 13 or later.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110E" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ergou IME 二狗输入法">
+<meta property="og:title" content="Ergou IME — a Chinese input method that keeps what you type on your Mac">
+<meta property="og:description" content="Free, open-source Chinese input method for macOS. The input method has no network entitlement; voice dictation runs on-device; every network request is visible.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://ergou.signalhouse.nz/en/">
+<link rel="canonical" href="https://ergou.signalhouse.nz/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ergou.signalhouse.nz/">
+<link rel="alternate" hreflang="en" href="https://ergou.signalhouse.nz/en/">
+<link rel="alternate" hreflang="x-default" href="https://ergou.signalhouse.nz/">
+<meta property="og:image" content="https://ergou.signalhouse.nz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ergou IME: what you type and say never leaves this Mac">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="Ergou IME home">
+      <img src="../assets/app-icon.svg" width="34" height="34" alt="">
+      <span>Ergou IME</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#offline">Offline</a>
+      <a href="#voice">Voice</a>
+      <a href="#typing">Typing</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="top-lang" href="../" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+    <a class="top-gh" href="https://github.com/codamon/ergou-ime" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────── Hero ───────────── -->
+<section class="hero wrap">
+  <p class="eyebrow">Open-source Chinese input method for macOS <span class="dot" aria-hidden="true">·</span> <span data-version>0.8.2</span></p>
+
+  <div class="hero-head">
+    <h1><span>What you type and say</span><span>never leaves this Mac.</span></h1>
+    <div class="seal" lang="zh-Hans" aria-hidden="true"><span>出</span><span>字</span><span>门</span><span>不</span></div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="lead">Ergou IME (<span lang="zh-Hans">二狗输入法</span>) has no network entitlement. That is not a promise that we don’t upload anything: the macOS sandbox does not let it connect at all. Pinyin, Wubi and on-device voice dictation are all there, and every network request is written down where you can read it.</p>
+
+      <p class="zh-note"><b>This is a Chinese input method.</b> It is for typing Chinese on a Mac, and its menus and settings are in Chinese. This page is in English so that colleagues who don’t read Chinese, such as an IT or security team, can check how it handles privacy.</p>
+
+      <div class="cta">
+        <a class="btn" href="https://github.com/codamon/ergou-ime/releases/latest" rel="noopener">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for macOS <span class="btn-v" data-version>0.8.2</span>
+        </a>
+        <a class="link-arrow" href="https://github.com/codamon/ergou-ime" rel="noopener">Source code</a>
+      </div>
+      <a class="soon" href="#linux"><b>Linux version</b><span>coming within two weeks</span></a>
+
+      <ul class="meta">
+        <li>Free, GPL-3.0</li>
+        <li>macOS 13 Ventura or later</li>
+        <li>Apple silicon and Intel</li>
+        <li>Developer ID signed, notarised by Apple</li>
+      </ul>
+    </div>
+
+    <figure class="scene" role="img" aria-label="Illustration: typing the pinyin jintiantianqizhenbucuo in a text window; the first candidate is 今天天气真不错 (the weather is really nice today).">
+      <div class="menubar" aria-hidden="true">
+        <span class="mb-app">TextEdit</span><span>File</span><span>Edit</span><span class="mb-hide">Format</span><span class="mb-hide">View</span>
+        <span class="mb-right"><span class="mb-ime"><i class="dogmark"></i></span><span>Wed 09:41</span></span>
+      </div>
+      <div class="win" aria-hidden="true" lang="zh-Hans">
+        <div class="win-bar"><i></i><i></i><i></i><b>Untitled.txt</b></div>
+        <div class="win-body">
+          <p class="doc-line">周三，晴。</p>
+          <p class="doc-line doc-live"><span id="committed"></span><span class="compose" id="compose">jintiantianqizhenbucuo</span><span class="caret"></span></p>
+          <div class="cand" id="cand">
+            <ol>
+              <li class="on"><i>1</i><b>今天天气真不错</b></li>
+              <li><i>2</i><b>今天天气</b></li>
+              <li><i>3</i><b>今天</b></li>
+              <li><i>4</i><b>今</b></li>
+              <li><i>5</i><b>金</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustration. You type pinyin, pick a candidate, and Chinese goes into the document.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── 01 Offline ───────────── -->
+<section class="chapter wrap" id="offline">
+  <header class="ch-head">
+    <span class="ch-no" aria-hidden="true">01</span>
+    <p class="ch-kicker">The input method has no network entitlement</p>
+  </header>
+  <div class="ch-grid">
+    <div class="ch-text">
+      <h2>The system won’t let it go online.</h2>
+      <p>An input method sees every key you press and hears what you say. So Ergou is kept in the yard: <code>ErgouIME.app</code> runs in the macOS App Sandbox and requests no network entitlement. It could not connect even if it tried.</p>
+      <p>You don’t have to take anyone’s word for it. The installer is signed and the entitlements are part of the signature, so anyone can read them. Run the command on the right and look for <code>network.client</code> in the output.</p>
+      <p class="aside">If your company doesn’t allow cloud input methods, hand this one line to your security team.</p>
+    </div>
+
+    <figure class="term">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>Terminal</b></div>
+      <pre tabindex="0" aria-label="Terminal command and sample output"><code><span class="t-p">$</span> codesign -d --entitlements - \
+    ~/Library/Input\ Methods/ErgouIME.app
+
+<span class="t-d">[Dict]</span>
+  <span class="t-d">[Key]</span> com.apple.security.app-sandbox
+  <span class="t-d">[Value]</span> <span class="t-ok">[Bool] true</span>
+  <span class="t-d">[Key]</span> com.apple.security.device.audio-input
+  <span class="t-d">[Value]</span> [Bool] true
+  <span class="t-d">[Key]</span> com.apple.security.application-groups
+  <span class="t-d">[Value]</span> [Array] …
+  <span class="t-d">[Key]</span> …mach-register.global-name
+  <span class="t-d">[Value]</span> [String] …_Connection
+<span class="t-ghost">  [Key] com.apple.security.network.client</span></code></pre>
+      <figcaption><span class="ghost-key" aria-hidden="true"></span>The dashed line is the entitlement that software with network access has. It is not in Ergou’s output. This is a sample; what your own Mac prints is what counts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── 02 Voice ───────────── -->
+<section class="chapter wrap" id="voice">
+  <header class="ch-head">
+    <span class="ch-no" aria-hidden="true">02</span>
+    <p class="ch-kicker">On-device voice dictation</p>
+  </header>
+  <div class="ch-grid flip">
+    <div class="ch-text">
+      <h2>Tap Right Option and speak.</h2>
+      <p>Tap again to stop. Your voice is recognised on this Mac and the text goes straight into the field you are typing in. SenseVoice shows text while you speak and Qwen3-ASR 0.6B produces the final result; both run locally through sherpa-onnx. Dictation is for Mandarin Chinese, with English words mixed in.</p>
+      <ul class="plain">
+        <li><b>Audio stays in memory.</b> It is discarded after recognition. It is never saved to disk or uploaded.</li>
+        <li><b>My words.</b> Tell it your names, product names and terms, and it will write them your way.</li>
+        <li><b>Correct it once and it remembers.</b> Fix a misheard word; when the same fix shows up twice, it is applied automatically from then on. Stored on this Mac only, and you can turn it off.</li>
+        <li><b>Tidy-up, optional.</b> Apple’s on-device model can smooth out spoken language. A cloud model also works, but only if you turn it on and enter your own API key.</li>
+        <li><b>Speak Chinese, get English.</b> Record a second shortcut: you speak Chinese and English is typed. It uses the cloud tidy-up, so it only works after you turn the cloud model on.</li>
+        <li><b>Pick your own voice key.</b> Right Option is the default; any modifier key or key combination works.</li>
+      </ul>
+    </div>
+
+    <figure class="voice" role="img" aria-label="Illustration: tap the Right Option key to start speaking, Chinese text appears in the field as you speak, tap again to stop.">
+      <div class="voice-stage" aria-hidden="true">
+        <div class="keycap"><span class="k-sym">⌥</span><span class="k-txt">option</span></div>
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="voice-state"><span class="vs-a">Listening</span><span class="vs-b">Inserted</span></div>
+      </div>
+      <div class="field" aria-hidden="true">
+        <span class="field-label">To: project team</span>
+        <p lang="zh-Hans"><span class="say">明天下午三点开会，记得带上合同。</span><span class="caret"></span></p>
+      </div>
+      <figcaption>Illustration. The dictated sentence says “Meeting at 3 pm tomorrow, remember to bring the contract.” Use the Option key on the right.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── 03 Network log ───────────── -->
+<section class="chapter wrap" id="log">
+  <header class="ch-head">
+    <span class="ch-no" aria-hidden="true">03</span>
+    <p class="ch-kicker">Network log</p>
+  </header>
+  <div class="ch-grid stack">
+    <div class="ch-text two">
+      <h2>Every network request goes on the record.</h2>
+      <div>
+        <p>Normally the only part that goes online is the companion Settings app. It fetches models and dictionaries when you click Download, and asks once a day whether there is a new version (you can turn that off). Every request it sends is written to <b>Settings › Network log</b>: time, purpose, server, what was sent, and the result. It records counts and lengths, never content.</p>
+        <p>The log keeps the latest 1,000 entries and can be cleared. To check from another angle, run <code>nettop</code> in Terminal, or watch Ergou’s connections in a firewall such as Little Snitch or LuLu.</p>
+      </div>
+    </div>
+
+    <figure class="logwin">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><b>Ergou IME Settings</b></div>
+      <div class="log-tabs" aria-hidden="true"><span>Input</span><span>Appearance</span><span>Voice</span><span class="on">Network log</span><span>About</span></div>
+      <table class="log">
+        <caption class="vh">Sample network log</caption>
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Purpose</th><th scope="col">Server</th><th scope="col">What was sent</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-h="time">Today 09:12</td>
+            <td data-h="purpose"><b>Update check</b></td>
+            <td data-h="server"><code>api.github.com</code></td>
+            <td data-h="sent">Query for the latest release (GET, no body)</td>
+            <td data-h="result"><span class="ok">HTTP 200</span></td>
+          </tr>
+          <tr>
+            <td data-h="time">Yesterday 21:40</td>
+            <td data-h="purpose"><b>Download pinyin dictionary</b></td>
+            <td data-h="server"><code>github.com</code></td>
+            <td data-h="sent">Download request (GET, no body)</td>
+            <td data-h="result"><span class="ok">HTTP 200</span> · 14.7 MB received</td>
+          </tr>
+          <tr>
+            <td data-h="time">Yesterday 09:10</td>
+            <td data-h="purpose"><b>Update check</b></td>
+            <td data-h="server"><code>api.github.com</code></td>
+            <td data-h="sent">Query for the latest release (GET, no body)</td>
+            <td data-h="result"><span class="ok">HTTP 200</span></td>
+          </tr>
+          <tr class="optin">
+            <td data-h="time">Mon 16:03</td>
+            <td data-h="purpose"><b>Cloud tidy-up</b><em>only after you turn it on</em></td>
+            <td data-h="server"><code>api.anthropic.com</code></td>
+            <td data-h="sent">38 characters of recognised text, 120 of preceding text, 12 of my words, the current app’s name</td>
+            <td data-h="result"><span class="ok">HTTP 200</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <figcaption>Illustration with sample entries, translated; the real window is in Chinese. The last kind of entry only appears after you turn on cloud tidy-up.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Typing ───────────── -->
+<section class="typing" id="typing">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="ch-kicker">Typing</p>
+      <h2>First of all, it has to be good to type with.</h2>
+      <p class="sec-lead">Pinyin is the default. You can also mix Wubi and Pinyin, and type English words without switching modes. The engine is Rime’s librime inside a native macOS shell: it works once installed, with no configuration files to write.</p>
+    </header>
+
+    <div class="ledger" role="table" aria-label="Typing examples">
+      <div class="lg-row lg-head" role="row"><span role="columnheader">Method</span><span role="columnheader">You type</span><span role="columnheader">You get</span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Whole sentence</span><span role="cell"><kbd>jintiantianqizhenbucuo</kbd></span><span role="cell" class="lg-out" lang="zh-Hans">今天天气真不错</span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Initials</span><span role="cell"><kbd>zg</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">中国</span> <small>China, from z-g</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Fuzzy pinyin</span><span role="cell"><kbd>zidao</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">知道</span> <small>z and zh are treated alike</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Typo tolerance</span><span role="cell"><kbd>shagnhai</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">上海</span> <small>swapped letters still work</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Wubi + Pinyin</span><span role="cell"><kbd>zhongguo</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">中国</span> <small class="code">khlg</small> <small>pinyin candidates show their Wubi code</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">English words</span><span role="cell"><kbd>github</kbd></span><span role="cell" class="lg-out">GitHub <small>no mode switch, standard spelling</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Emoji and symbols</span><span role="cell"><kbd>xiao</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">笑</span> 😄 <small>type the word; jiantou gives →</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">One character from a word</span><span role="cell"><kbd>chenmo</kbd> <kbd>]</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">默</span> <small>[ takes the first character, ] the last</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">By components</span><span role="cell"><kbd>`niuniuniu</kbd></span><span role="cell" class="lg-out"><span lang="zh-Hans">犇</span> <small>for characters you can write but not pronounce</small></span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Calculator</span><span role="cell"><kbd>=1+2</kbd></span><span role="cell" class="lg-out">3</span></div>
+      <div class="lg-row" role="row"><span role="cell" class="lg-name">Date</span><span role="cell"><kbd>rq</kbd></span><span role="cell" class="lg-out"><span id="today" lang="zh-Hans">2026年11月28日</span></span></div>
+    </div>
+
+    <div class="also">
+      <div>
+        <h3>Also included</h3>
+        <ul class="tags">
+          <li>Double pinyin: Xiaohe, Ziranma, Microsoft</li>
+          <li>Wubi 86 (Jidian table)</li>
+          <li>Shift switches Chinese/English; the key can be changed</li>
+          <li>Remembers Chinese/English per app</li>
+          <li>English by default in terminals and code editors</li>
+          <li>Automatic space between Chinese and Latin text</li>
+          <li>Simplified/Traditional conversion</li>
+          <li>Next-word prediction</li>
+          <li>Phrases with your own codes</li>
+          <li>Three candidate window styles, adjustable colour and size</li>
+          <li>Horizontal or vertical candidates</li>
+          <li>First-run guide</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bring your dictionary</h3>
+        <p>Import a .txt dictionary exported from Sogou, QQ, Baidu or Rime, or a plain word list, as your personal dictionary. macOS Text Replacements can become phrases in one click. Importing only reads the one file you pick, on this Mac.</p>
+      </div>
+      <div>
+        <h3>Optional dictionaries</h3>
+        <p>The large pinyin dictionary is rime-ice, about 890,000 entries in 14.7 MB; the Tencent dictionary adds another 980,000. Nothing is downloaded until you click Download, and the dialog states the size, source and licence.</p>
+      </div>
+    </div>
+
+    <figure class="bars">
+      <figcaption>
+        <h3>Sentence model: your choice</h3>
+        <p>Measured on 121 everyday short sentences: the share that came out right the first time, with nothing to fix.</p>
+      </figcaption>
+      <dl>
+        <div><dt>No sentence model</dt><dd><span class="bar" style="--v:65%"></span><b>65%</b></dd></div>
+        <div><dt>Light model <small>41 MB</small></dt><dd><span class="bar hot" style="--v:81%"></span><b>81%</b></dd></div>
+        <div><dt>Wanxiang model <small>418 MB, about 350 MB more memory</small></dt><dd><span class="bar" style="--v:83%"></span><b>83%</b></dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Install ───────────── -->
+<section class="install wrap" id="install">
+  <header class="sec-head">
+    <p class="ch-kicker">Install</p>
+    <h2>Three steps.</h2>
+  </header>
+  <ol class="steps">
+    <li>
+      <h3>Download the installer</h3>
+      <p>Get <code>ErgouIME-<span data-version>0.8.2</span>.pkg</code> from GitHub Releases and double-click it. The package is signed with a Developer ID, notarised by Apple, and installs for the current user only.</p>
+      <a class="link-arrow" href="https://github.com/codamon/ergou-ime/releases/latest" rel="noopener">Download</a>
+    </li>
+    <li>
+      <h3>Add Ergou as an input source</h3>
+      <p class="path"><span>System Settings</span><span>Keyboard</span><span>Input Sources</span><span>Edit…</span><span>+</span><span>Chinese, Simplified</span><span><b lang="zh-Hans">二狗</b></span></p>
+      <p>The input source is listed under its Chinese name, <span lang="zh-Hans">二狗</span> (Ergou). If it isn’t in the list yet, log out and back in once.</p>
+    </li>
+    <li>
+      <h3>Follow the first-run guide</h3>
+      <p>The first time you switch to Ergou, a guide opens (in Chinese): choose Pinyin or Wubi + Pinyin, download dictionaries and voice models if you want them, import the personal dictionary from your old input method, and try voice. Every step can be skipped.</p>
+    </li>
+  </ol>
+  <p class="install-note">When a new version is out, Ergou asks you first. It downloads only after you agree, then checks the SHA-256, the Developer ID signature and Apple’s notarisation before handing the package to the system installer. It checks at most once a day, and you can turn the check off.</p>
+
+  <div class="linux" id="linux">
+    <p class="ch-kicker">Linux</p>
+    <div>
+      <h3>A Linux version is coming within two weeks.</h3>
+      <p>It is in progress and due by mid-December 2026. To hear when it is out, or to tell us which distribution and input method framework you use, comment on this GitHub issue.</p>
+      <a class="link-arrow" href="https://github.com/codamon/ergou-ime/issues/1" rel="noopener">Follow the Linux version</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Privacy ───────────── -->
+<section class="band" id="privacy">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="ch-kicker">How the privacy works</p>
+      <h2>What can go online and what can see your typing are kept apart.</h2>
+      <p class="sec-lead">Ergou is made of four programs, all in the App Sandbox. The ones that can reach your keystrokes and microphone have no network entitlement; the ones with network access normally never see what you type. Only if you turn on cloud tidy-up does it receive the recognised text, plus up to 200 characters before the cursor (that part can be turned off).</p>
+    </header>
+
+    <div class="procs" role="table" aria-label="Network entitlement of each of the four programs">
+      <div class="pr-row pr-head" role="row"><span role="columnheader">Program</span><span role="columnheader">Network</span><span role="columnheader">What it does</span></div>
+      <div class="pr-row" role="row">
+        <span role="cell"><b>Input method</b><code>ErgouIME.app</code></span>
+        <span role="cell"><em class="no">None</em></span>
+        <span role="cell">Typing, recording, on-device speech recognition, the candidate window, inserting text</span>
+      </div>
+      <div class="pr-row" role="row">
+        <span role="cell"><b>Local tidy-up</b><code>ErgouIMECorrector.xpc</code></span>
+        <span role="cell"><em class="no">None</em></span>
+        <span role="cell">Tidies voice results with Apple’s on-device model or a local model</span>
+      </div>
+      <div class="pr-row" role="row">
+        <span role="cell"><b>Settings app</b><code>ErgouIME Settings.app</code></span>
+        <span role="cell"><em class="yes">Yes</em></span>
+        <span role="cell">The settings window; downloads models and dictionaries when you click Download; checks for and downloads updates</span>
+      </div>
+      <div class="pr-row" role="row">
+        <span role="cell"><b>Cloud tidy-up</b><code>ErgouIMECloud.xpc</code></span>
+        <span role="cell"><em class="yes">Outgoing only</em></span>
+        <span role="cell">Off by default. Only if you choose a cloud model and enter an API key does it send recognised text to the service you chose</span>
+      </div>
+    </div>
+
+    <div class="band-cols">
+      <div>
+        <h3>What it doesn’t do</h3>
+        <ul class="nots">
+          <li>No telemetry, no analytics SDK, no usage reporting</li>
+          <li>Never reads the clipboard</li>
+          <li>Audio is not saved or uploaded</li>
+          <li>In password fields: no recording, no candidates, no learning</li>
+          <li>Logs never contain what you typed or dictated</li>
+          <li>No cloud sync; dictionaries and settings stay on this Mac</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The only three times it goes online</h3>
+        <ol class="whens">
+          <li><b>You click Download.</b> Voice models, the large pinyin dictionary, sentence models; each is checked against its SHA-256 afterwards.</li>
+          <li><b>Update check.</b> At most once a day, one request to api.github.com that carries none of your input or settings. Can be turned off.</li>
+          <li><b>Cloud tidy-up.</b> Off by default. When on, recognised text is sent to the service you chose while you speak; audio is never sent. Speak Chinese, get English goes through the same route. If that bothers you, leave it off.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Check it yourself</h3>
+        <p>Read the entitlements in the signature:</p>
+        <pre class="cmd" tabindex="0"><code>codesign -d --entitlements - ~/Library/Input\ Methods/ErgouIME.app</code></pre>
+        <p><code>scripts/check-no-network.sh</code> in the repository checks the source code and the signed entitlements. The full statement, including where data is stored and how to remove all of it, is in PRIVACY.md (in Chinese, with an English summary).</p>
+        <a class="link-arrow" href="https://github.com/codamon/ergou-ime/blob/main/PRIVACY.md" rel="noopener">Read PRIVACY.md</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── FAQ ───────────── -->
+<section class="faq wrap" id="faq">
+  <header class="sec-head">
+    <p class="ch-kicker">FAQ</p>
+    <h2>Common questions.</h2>
+    <p class="sec-lead">Anything not covered here: ask on <a href="https://github.com/codamon/ergou-ime/issues" rel="noopener">GitHub Issues</a>.</p>
+  </header>
+  <div class="qa">
+    <details>
+      <summary>Is this for typing English?</summary>
+      <p>No. Ergou is a Chinese input method: you type pinyin or Wubi codes and it produces Chinese characters. It handles English words mixed into Chinese text, but for English alone you don’t need it. The menus and settings are in Chinese only.</p>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Yes.</p>
+    </details>
+    <details>
+      <summary>Is it open source?</summary>
+      <p>Yes, under GPL-3.0. The code is at <a href="https://github.com/codamon/ergou-ime" rel="noopener">github.com/codamon/ergou-ime</a>.</p>
+    </details>
+    <details>
+      <summary>Does it work on Intel Macs?</summary>
+      <p>Yes. The installer is universal, for Apple silicon and Intel. It needs macOS 13 Ventura or later.</p>
+    </details>
+    <details>
+      <summary>Will it upload what I type?</summary>
+      <p>No. The input method has no network entitlement, so the system itself keeps it offline, and there is no telemetry. The only thing that sends text out is cloud tidy-up, which is off by default and needs you to turn it on and enter an API key. When on, it sends the text recognised from your voice and, by default, up to 200 characters before the cursor (this can be turned off, and is never taken in password fields, terminals or password managers). Audio is never sent.</p>
+    </details>
+    <details>
+      <summary>Does voice dictation need the internet?</summary>
+      <p>Recognition doesn’t. The voice models have to be downloaded once; the Settings app fetches them after you click Download, and that download is listed in the network log too.</p>
+    </details>
+    <details>
+      <summary>How does it relate to Rime and Squirrel?</summary>
+      <p>The typing engine is Rime’s librime, the same engine Squirrel uses. Ergou is a separate input method: its own macOS shell and settings window, plus on-device voice dictation, with the rime-ice pinyin dictionary and the Jidian Wubi 86 table.</p>
+    </details>
+    <details>
+      <summary>Can I bring my dictionary from Sogou?</summary>
+      <p>Yes. In Settings › Input › Personal dictionary, import a .txt file exported from Sogou, QQ, Baidu or Rime, or a plain word list.</p>
+    </details>
+    <details>
+      <summary>Is there a Linux, Windows or mobile version?</summary>
+      <p>Only the Mac version exists today. A <a href="#linux">Linux version</a> is coming within two weeks (by mid-December 2026). There are no plans yet for Windows or mobile.</p>
+    </details>
+    <details>
+      <summary>How do I uninstall it?</summary>
+      <p>The release page includes <code>uninstall.sh</code>; run <code>bash uninstall.sh</code>. Add <code>--all</code> to also remove settings, dictionaries and models; it lists the folders and asks before deleting.</p>
+    </details>
+    <details>
+      <summary>Where do I report a problem?</summary>
+      <p>On <a href="https://github.com/codamon/ergou-ime/issues" rel="noopener">GitHub Issues</a>, in English or Chinese. For security problems, please report privately as described in <a href="https://github.com/codamon/ergou-ime/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ───────────── Closing ───────────── -->
+<section class="closing wrap">
+  <img src="../assets/app-icon.svg" width="112" height="112" alt="The Ergou IME icon: a puppy wearing a red neckerchief">
+  <h2>Ergou guards the door. Your words stay in.</h2>
+  <div class="cta">
+    <a class="btn" href="https://github.com/codamon/ergou-ime/releases/latest" rel="noopener">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download for macOS <span class="btn-v" data-version>0.8.2</span>
+    </a>
+    <a class="link-arrow" href="https://github.com/codamon/ergou-ime" rel="noopener">Source code</a>
+  </div>
+  <p class="closing-meta">macOS 13 Ventura or later · Apple silicon and Intel · Free · GPL-3.0 · <a href="#linux">Linux version within two weeks</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="foot-dog" aria-hidden="true"><i class="dogmark"></i></span>
+      <p><b>Ergou IME</b> <span lang="zh-Hans">二狗输入法</span><br>Open source under GPL-3.0, by <a href="https://github.com/codamon" rel="noopener">codamon</a>.</p>
+    </div>
+    <div class="foot-credits">
+      <h2>Built on these open-source projects</h2>
+      <p>
+        <a href="https://github.com/rime/librime" rel="noopener">librime</a>
+        <a href="https://github.com/iDvel/rime-ice" rel="noopener">rime-ice</a>
+        <a href="https://github.com/KyleBing/rime-wubi86-jidian" rel="noopener">rime-wubi86-jidian</a>
+        <a href="https://github.com/k2-fsa/sherpa-onnx" rel="noopener">sherpa-onnx</a>
+        <a href="https://github.com/QwenLM/Qwen3-ASR" rel="noopener">Qwen3-ASR</a>
+        <span>SenseVoice</span>
+      </p>
+    </div>
+    <nav class="foot-links" aria-label="Footer links">
+      <a href="https://github.com/codamon/ergou-ime" rel="noopener">Source</a>
+      <a href="https://github.com/codamon/ergou-ime/releases/latest" rel="noopener">Download</a>
+      <a href="https://github.com/codamon/ergou-ime/blob/main/PRIVACY.md" rel="noopener">Privacy</a>
+      <a href="https://github.com/codamon/ergou-ime/issues" rel="noopener">Feedback</a>
+      <a href="../" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+    </nav>
+  </div>
+  <div class="wrap"><p class="foot-fine">This page loads no third-party resources, runs no analytics and sets no cookies.</p></div>
+</footer>
+
+<script src="../app.js" defer></script>
+</body>
+</html>

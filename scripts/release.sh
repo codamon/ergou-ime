@@ -42,6 +42,12 @@ unlock_signing_keychain
 version="$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$REPO_ROOT/project.yml" | head -1)"
 [[ -n "$version" ]] || die "no MARKETING_VERSION in project.yml"
 
+# The website must already show this version (and describe what is new); see
+# CLAUDE.md. Fails here rather than after a 15-minute build.
+if (( ! only )); then
+  python3 "$REPO_ROOT/scripts/site-version.py" --check || die "site/ still shows an older version (scripts/site-version.py)"
+fi
+
 # Every model/dictionary download must still match its fixed SHA-256 at the
 # source (a publisher re-uploading a file breaks it for all users). Set
 # ERGOU_SKIP_MODEL_CHECK=1 only when offline on purpose.
