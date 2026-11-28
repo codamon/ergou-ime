@@ -1,0 +1,18 @@
+[Addon]
+Name=二狗输入法
+Name[en]=Ergou IME
+Comment=二狗输入法：拼音、五笔拼音混输
+Comment[en]=Ergou IME: Chinese input (Pinyin, Wubi + Pinyin)
+Category=InputMethod
+Version=@ERGOU_VERSION@
+Library=libergou
+Type=SharedLibrary
+OnDemand=True
+Configurable=True
+
+[Addon/Dependencies]
+0=core:5.1.0
+
+[Addon/OptionalDependencies]
+0=notifications
+1=dbus

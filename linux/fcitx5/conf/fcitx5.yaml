@@ -1,0 +1,9 @@
+# 二狗输入法 (fcitx5) — per-application options.
+# encoding: utf-8
+
+config_version: "0.1"
+
+# Options for an application by its name, e.g.
+# "app_options/kitty":
+#   - ascii_mode: true
+app_options: {}
