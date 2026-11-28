@@ -9,7 +9,7 @@
 # built against Ubuntu 24.04's fcitx5 (5.1.7) and also installs on Debian 13
 # (linux/fcitx5/test/install-deb.sh checks both). librime is linked in
 # statically (build-librime.sh), so the package does not depend on librime.
-# Output: OUT/ergou-ime_VERSION_amd64.deb and its .sha256
+# Output: OUT/deb/ergou-ime_VERSION_amd64.deb (with "~" written as "-") and its .sha256
 #   OUT = ERGOU_LINUX_OUT (default build/linux); the librime build is cached
 #   in OUT/fcitx5-src, shared with test/run.sh.
 set -euo pipefail
@@ -56,7 +56,8 @@ Description: 二狗输入法 (Ergou IME) for fcitx5
  keeps its own settings and Rime user directory (~/.local/share/fcitx5/ergou).
  librime 1.17.0 is built in, so it does not touch fcitx5-rime.
 C
-  deb=/out/ergou-ime_${VERSION}_amd64.deb
+  # GitHub release assets cannot hold "~": the file says 0.8.2-alpha1, the package 0.8.2~alpha1.
+  deb=/out/ergou-ime_${VERSION//\~/-}_amd64.deb
   dpkg-deb --root-owner-group --build $pkg "$deb" >/dev/null
   (cd /out && sha256sum "$(basename "$deb")" > "$(basename "$deb").sha256")
   chown "$HOST_UID:$HOST_GID" /out/*

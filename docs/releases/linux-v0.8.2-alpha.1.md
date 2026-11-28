@@ -32,7 +32,7 @@
 ## 安装
 
 ```sh
-sudo apt install ./ergou-ime_0.8.2~alpha1_amd64.deb
+sudo apt install ./ergou-ime_0.8.2-alpha1_amd64.deb
 fcitx5 -r -d          # 重启 fcitx5，或者注销后重新登录
 fcitx5-configtool     # 在“输入法”里添加“二狗”
 ```
@@ -55,7 +55,7 @@ im-config -n fcitx5   # Ubuntu；然后注销重新登录
 ## 校验安装包
 
 ```sh
-sha256sum -c ergou-ime_0.8.2~alpha1_amd64.deb.sha256
+sha256sum -c ergou-ime_0.8.2-alpha1_amd64.deb.sha256
 ```
 
 ## 许可证
