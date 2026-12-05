@@ -22,6 +22,7 @@ ERGOU_IME_SOURCES=(
   ErgouIME/Engine/AutoSpace.swift
   ErgouIME/Support/SecureInput.swift
   ErgouIME/Support/InputSourceSwitch.swift
+  ErgouIME/Speech/VoiceRecorder.swift
 )
 
 out_dir="$REPO_ROOT/build/test-swift"

@@ -74,12 +74,18 @@ enum AudioInputs {
     /// The device to record from; nil = leave the system default alone.
     /// `chosenUID` empty = automatic.
     static func resolve(chosenUID: String, preferBuiltInOverBluetooth: Bool) -> AudioInput? {
-        let inputs = all()
+        choose(from: all(), defaultID: defaultInputID, lidClosed: lidClosed,
+               chosenUID: chosenUID, preferBuiltInOverBluetooth: preferBuiltInOverBluetooth)
+    }
+
+    /// The decision of `resolve`, without asking Core Audio (tested in
+    /// tests/swift/AudioInputsTests.swift).
+    static func choose(from inputs: [AudioInput], defaultID: AudioDeviceID?, lidClosed closed: Bool,
+                       chosenUID: String, preferBuiltInOverBluetooth: Bool) -> AudioInput? {
         if !chosenUID.isEmpty, let chosen = inputs.first(where: { $0.uid == chosenUID }) {
             return chosen
         }
-        let closed = lidClosed
-        let current = defaultInputID.flatMap { id in inputs.first { $0.id == id } }
+        let current = defaultID.flatMap { id in inputs.first { $0.id == id } }
         if let current, current.isBuiltIn, closed {
             // Prefer a wired/USB mic, then anything that is not built in.
             return inputs.first { !$0.isBuiltIn && $0.transport == kAudioDeviceTransportTypeUSB }
@@ -91,6 +97,9 @@ enum AudioInputs {
         }
         return nil
     }
+
+    /// A device's name, as Core Audio reports it.
+    static func name(of id: AudioDeviceID) -> String? { string(id, kAudioObjectPropertyName) }
 
     /// The name of the device `resolve` would use, for the HUD and Settings.
     static func effectiveName(chosenUID: String, preferBuiltInOverBluetooth: Bool) -> String? {

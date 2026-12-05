@@ -60,7 +60,7 @@ final class VoiceSession {
     /// The controller whose client was focused when recording started.
     weak var target: VoiceTarget?
 
-    private let recorder = VoiceRecorder()
+    private let recorder = VoiceRecorder { HALCapture() }
     private let queue = DispatchQueue(label: "com.codamon.inputmethod.Ergou.speech", qos: .userInitiated)
     /// SenseVoice (live text; final text when Qwen3-ASR is not installed). On `queue`.
     private var transcriber: SpeechTranscriber?
@@ -219,13 +219,17 @@ final class VoiceSession {
         case .granted:
             break
         }
-        let mic = AudioInputs.resolve(chosenUID: SharedSettings.microphoneUID,
-                                      preferBuiltInOverBluetooth: SharedSettings.preferBuiltInMic)
-        recorder.device = mic?.id
-        microphoneName = mic?.name
-            ?? AudioInputs.effectiveName(chosenUID: "", preferBuiltInOverBluetooth: false)
+        // Which microphone is decided on the recorder's audio queue: asking
+        // Core Audio can block, and this is the input method's main thread.
+        let chosenUID = SharedSettings.microphoneUID
+        let preferBuiltIn = SharedSettings.preferBuiltInMic
         do {
-            try recorder.start()
+            microphoneName = try recorder.start {
+                AudioInputs.resolve(chosenUID: chosenUID, preferBuiltInOverBluetooth: preferBuiltIn)?.id
+            }
+        } catch CaptureError.notResponding {
+            VoiceHUD.shared.note("麦克风没有响应，稍后再试", symbol: "mic.slash", for: 4)
+            return
         } catch {
             Log.speech.error("Could not start recording")
             VoiceHUD.shared.note("没法开始录音", symbol: "mic.slash", for: 3)

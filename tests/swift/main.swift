@@ -19,6 +19,8 @@ let suites: [[Test]] = [
     inputSourceSwitchTests,
     keyOptionsTests,
     englishVoiceTests,
+    voiceRecorderTests,
+    audioInputsTests,
 ]
 
 var currentTest = ""
